@@ -1,26 +1,34 @@
-class Library:
-    def __init__(self,name: str) -> None:
-        self.name = name
-        self.book: list[object] = []
+class Weapon:
+    def __init__(self, name: str, damage: int) -> None:
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("Weapon name cannot be empty")
+        if isinstance(damage, bool) or not isinstance(damage, int) or damage <= 0:
+            raise ValueError("Damage must be a positive integer")
+        self._name: str = name.strip()
+        self._damage: int = damage
 
-    def add_book(self,book: object)-> None:
-        self.book.append(book)
+    @property
+    def name(self) -> str:
+        return self._name
 
-    def list_book(self) -> str:
-        return [f"{book.title} by {book.author}" for book in self.book] 
-
-
-class Book:
-    def __init__(self,title: str, author: str):
-        self.title = title
-        self.author = author
-
-library = Library("The North South Library")
-book1 = Book("Harry Potter and Goblet of Fire","J.K. Rowling")
-book2 = Book("Introduction to Calculus", "Howard Anton")
-book3 = Book("Megnath", "Madhusudon Datta")
-
-library.add_book(book1)
-print(library.list_book())
+    @property
+    def damage(self) -> int:
+        return self._damage
 
 
+class Squad:
+    def __init__(self, leader: str) -> None:
+        self._leader: str = leader
+        self._armory: list[Weapon] = []
+
+    @property
+    def armory(self) -> tuple[Weapon, ...]:
+        return tuple(self._armory)
+
+    def equip(self, weapon: Weapon) -> None:
+        if not isinstance(weapon, Weapon):
+            raise TypeError("Must equip a Weapon instance")
+        self._armory.append(weapon)
+
+    def total_damage(self) -> int:
+        return sum(w.damage for w in self._armory)

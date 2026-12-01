@@ -12,7 +12,6 @@ class Car:
     def __init__(self, name: str, model: str, horse_power: int, wheel_size: int):
         self.name = name
         self.model = model
-        # Composition: Car creates and owns its Engine and Wheel objects internally
         self.engine = Engine(horse_power)
         self.wheels = [Wheel(wheel_size) for _ in range(4)]
 
