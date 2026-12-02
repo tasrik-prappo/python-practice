@@ -1,57 +1,61 @@
 class Sim:
-    def __init__(self,name: str, num: str):
-        self.name: str = name
-        self.num: str = num
+    def __init__(self, name, num):
+        self.name = name
+        self.num = num
 
 
 class Smartphone:
     class Battery:
-        def check_battery(self,life: int)-> int:
-            if life <= 0:
-                raise ValueError("Battery life cannot be zero or negative")
-            return life
+        def __init__(self, life):
+            self.life = life
 
-        def __init__(self,life: int):
-            self.life: int = self.check_battery(life)
-
-        def show_life(self)-> int:
+        def show_life(self):
             return self.life
 
-    def __init__(self,model: str, life: int):
-        self.model:str = model
+    def __init__(self, model, life):
+        self.model = model
         self.battery = self.Battery(life)
-        self.sim: list[Sim] = []
+        self.sim = None
 
-    def add_sim(self, sim: Sim) -> None:
+    def add_sim(self, sim):
         if self.sim:
-            raise ValueError("The existing SIM must be removed first")
-        self.sim.append(sim)
+            return False
+        self.sim = sim
+        return True
 
-    def remove_sim(self) -> None:
+    def remove_sim(self):
         if self.sim:
-            self.sim.clear()
+            self.sim = None
+            return True
         else:
-            print("There is no SIM")
+            return False
 
-    def show_info(self) -> list[str]:
+    def show_info(self):
         if self.sim:
-            return [f"{self.model} | Battery: {self.battery.show_life()} | SIM: {sim.name} ({sim.num})" for sim in self.sim]
+            return f"{self.model} | Battery: {self.battery.show_life()}mAh | SIM: {self.sim.name} ({self.sim.num})"
         else:
-            return [f"{self.model} | Battery: {self.battery.show_life()} | SIM: No SIM"]
-            
+            return f"{self.model} | Battery: {self.battery.show_life()}mAh | SIM: No SIM"
 
 
 def main():
-    smartphone: Smartphone = Smartphone("Pixel 9", 5000)
-    print(smartphone.show_info())
-    sim: Sim = Sim("Grameenphone","01712943361")
-    smartphone.add_sim(sim)
-    print(smartphone.show_info())
-    smartphone.add_sim(sim)
-    smartphone.remove_sim()
-    smartphone.add_sim(sim)
-    print(smartphone.show_info())
-    
+    phone1 = Smartphone("Pixel 9", 5000)
+    phone2 = Smartphone("Galaxy S24", 4000)
+    sim = Sim("Grameenphone", "01712943361")
+    print(phone1.show_info())
+    if not phone1.remove_sim():
+        print("Failed to remove SIM: No SIM currently in phone.")
+    if phone1.add_sim(sim):
+        print("SIM successfully added to Phone 1.")
+    print(phone1.show_info())
+    if not phone1.add_sim(sim):
+        print("Failed to add SIM: Slot is already occupied.")
+    if phone1.remove_sim():
+        print("SIM removed from Phone 1.")
+    if phone2.add_sim(sim):
+        print("SIM successfully added to Phone 2.")
+    print(phone1.show_info())
+    print(phone2.show_info())
+
 
 if __name__ == '__main__':
     main()
